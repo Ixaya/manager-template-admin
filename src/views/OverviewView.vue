@@ -83,6 +83,7 @@ const greeting = computed(() => {
     />
 
     <div v-else-if="registry" class="admin-grid" data-host="registry.modules">
+      <h2 class="admin-page__section">Modules active for this account</h2>
       <MgrCard
         v-for="module in registry.modules"
         :key="module.name"

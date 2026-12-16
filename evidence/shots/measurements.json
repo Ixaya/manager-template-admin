@@ -25,7 +25,7 @@
     "screen": "Overview, two modules active",
     "scrollWidth": 375,
     "innerWidth": 375,
-    "scrollHeight": 1137
+    "scrollHeight": 1175
   },
   {
     "capture": "wiki-1440.png",
@@ -186,14 +186,14 @@
     "screen": "Documentation page",
     "scrollWidth": 1440,
     "innerWidth": 1440,
-    "scrollHeight": 6086
+    "scrollHeight": 6432
   },
   {
     "capture": "docs-375.png",
     "screen": "Documentation page",
     "scrollWidth": 375,
     "innerWidth": 375,
-    "scrollHeight": 8854
+    "scrollHeight": 9471
   },
   {
     "capture": "modules-1440.png",

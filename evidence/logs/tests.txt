@@ -1,0 +1,62 @@
+$ date -u
+Wed Dec 16 14:03:01 UTC 2026
+
+$ npm test
+npm notice run @ixaya/manager-template-admin@0.1.0 test
+npm notice run node --test tests/
+✔ the login goes in as a form, with the username the endpoint reads (27.19103ms)
+✔ the key is added to every later request and never appears in the body (2.165039ms)
+✔ signing out drops the key even when the server is not there to revoke it (0.459937ms)
+✔ a 401 is an unauthenticated session, and the sentence is the server's (0.972386ms)
+✔ a 403 keeps the message and the diagnostics the controller wrote (0.584622ms)
+✔ a suppressed 5xx is rendered as the one generic sentence it is (0.463789ms)
+✔ a browser that cannot reach the API says that, not "500" (0.580158ms)
+✔ a registry of another schema is refused by the client, before any screen sees it (0.502471ms)
+✔ the payload of a successful request is unwrapped from `response` (1.596481ms)
+✔ the declared integrity is read in the three algorithms the contract accepts (0.985706ms)
+✔ an integrity the host cannot check is refused, with its form named (0.439075ms)
+✔ the digest of the served bytes is compared, and a different byte is a different digest (8.726307ms)
+✔ the host a bundle receives is frozen and carries exactly what the contract says (0.733306ms)
+✔ there is no token on the host, in any spelling (0.184321ms)
+✔ a module calls its own API and no other (0.524361ms)
+✔ the scope rule is a pure function, so a host cannot drift from it (0.461281ms)
+✔ the bytes that run are the bytes that were hashed (24.73204ms)
+✔ a bundle whose digest does not match is never imported (2.772103ms)
+✔ a malformed integrity, a bad HTTP answer and a broken namespace each say so (2.910531ms)
+✔ the shipped envelope is read as it arrives (1.123646ms)
+✔ a schema this template does not know is refused whole, by name (0.446598ms)
+✔ a route that is not an absolute path is a contract break, not a guess (0.176315ms)
+✔ an entry or an integrity that is missing is refused, with the field named (0.139477ms)
+✔ a module that does not mount the admin surface is left out of the view (0.984212ms)
+✔ the primary band gets one entry per module; the secondary band gets one per route (0.274759ms)
+✔ an entry is addressed the way the router reads it, and names the module that owns it (0.168921ms)
+✔ a route with no permission is kept: the registry decided it is open to a session (0.140688ms)
+✔ the bare response is accepted too, because a proxy may strip the envelope (0.2464ms)
+✔ a payload that is not an object is refused instead of rendering nothing (0.242877ms)
+✔ a path is normalized the way a browser writes it (3.066255ms)
+✔ the address of a screen is the one the navigation writes (0.189802ms)
+✔ the root is the overview, and the overview is not a module (0.940546ms)
+✔ a route the registry named resolves to the module that published it (0.174757ms)
+✔ turning a module off takes its routes out of the table, not just out of the menu (0.319139ms)
+✔ a route the server closed is not in the table either — and forcing it reaches the module (0.175334ms)
+✔ a path no module claims is not found, and not guessed at (0.171925ms)
+✔ a deep path under a module the person can see belongs to that module (0.125625ms)
+✔ without a registry nothing is in the table but the overview (0.299049ms)
+✔ the current entry is the one whose screen is open (0.192043ms)
+✔ a tab with no key goes straight to the sign-in screen, without asking the API anything (1.286127ms)
+✔ a signed-in tab gets its identity and then the registry, in that order (0.923656ms)
+✔ a session that expired under an open page returns to the sign-in screen (0.234433ms)
+✔ a registry that refuses the account is not a boot failure: the account is signed in (0.410699ms)
+✔ a registry that fails otherwise is an error state with the server's sentence (0.247721ms)
+✔ a profile that fails for another reason stops the boot, and says which (0.192739ms)
+✔ signing in loads the registry in the same breath (0.361045ms)
+✔ signing out forgets everything the tab was holding (0.206284ms)
+✔ reloading the registry is a fresh question, not a cached answer (0.433388ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.238946

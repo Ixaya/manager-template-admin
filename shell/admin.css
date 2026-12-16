@@ -241,6 +241,15 @@ body {
   font-size: var(--mgr-font-size-sm);
 }
 
+/* The cards carry an h3 from the design system, so the list they sit in needs its
+   own h2: without it the page jumps from h1 to h3. It spans the whole grid. */
+.admin-page__section {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--mgr-font-size-lg);
+  line-height: var(--mgr-line-height-snug);
+}
+
 .admin-grid {
   display: grid;
   grid-template-columns: 1fr;

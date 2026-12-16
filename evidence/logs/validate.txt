@@ -1,0 +1,5 @@
+$ npx validate-template .
+npm notice run @ixaya/manager-template-admin@0.1.0 npx
+npm notice run 'validate-template' .
+@ixaya/manager-template-admin 0.1.0 — admin template, contract 1
+validate-template: ok — 7 slot(s) offered, 0 error(s)
