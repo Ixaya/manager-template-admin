@@ -1,0 +1,41 @@
+{
+  "wiki": {
+    "name": "wiki",
+    "version": "0.1.0",
+    "contract": 1,
+    "frontend": {
+      "package": "@ixaya/manager-module-wiki",
+      "version": "0.1.0",
+      "surfaces": ["admin"],
+      "routes": [{ "path": "/wiki", "label": "Wiki", "permission": "wiki.read" }],
+      "slots": ["admin.nav.primary", "admin.content.top"]
+    }
+  },
+  "invoices": {
+    "name": "invoices",
+    "version": "0.2.0",
+    "contract": 1,
+    "frontend": {
+      "package": "@ixaya/manager-module-invoices",
+      "version": "0.2.0",
+      "surfaces": ["admin"],
+      "routes": [
+        { "path": "/invoices", "label": "Invoices", "permission": "invoices.read" },
+        { "path": "/invoices/audit", "label": "Audit trail", "permission": "invoices.audit" }
+      ],
+      "slots": ["admin.nav.primary", "admin.nav.secondary"]
+    }
+  },
+  "notes": {
+    "name": "notes",
+    "version": "0.1.0",
+    "contract": 1,
+    "frontend": {
+      "package": "@ixaya/manager-module-notes",
+      "version": "0.1.0",
+      "surfaces": ["admin"],
+      "routes": [{ "path": "/notes", "label": "Notes", "permission": "notes.read" }],
+      "slots": ["admin.nav.primary"]
+    }
+  }
+}

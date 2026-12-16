@@ -1,0 +1,18 @@
+/**
+ * The theme of the default backoffice: token values, and nothing else.
+ *
+ * Everything visual is `@ixaya/manager-design-tokens` + `@ixaya/manager-ui-vue`.
+ * This file is the one place a template may set a `--mgr-*` variable, and it only
+ * composes the values the backoffice needs on top of the shipped ones: the brand
+ * accent, the measure of a screen read while working, and the container width.
+ * No colour, radius, duration or breakpoint is invented here — they are read.
+ */
+:root {
+  color-scheme: light;
+  --mgr-color-accent-base: #2e4e6a;
+  --mgr-color-accent-hover: #243e55;
+  --mgr-color-accent-active: #1b3044;
+  --mgr-size-container: 1180px;
+  --mgr-size-measure: 72ch;
+  --mgr-space-64: 64px;
+}

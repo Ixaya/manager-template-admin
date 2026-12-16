@@ -1,0 +1,79 @@
+/*
+ * The demonstration bar. It is not part of the template: the template's own
+ * styles are in `shell/admin.css` and carry no control surface for it.
+ */
+
+.demo-body {
+  padding-bottom: 108px;
+}
+
+.demo-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: var(--mgr-space-8) var(--mgr-space-16);
+  border-top: var(--mgr-size-border) solid var(--mgr-color-border-strong);
+  background: var(--mgr-color-surface-raised);
+  box-shadow: var(--mgr-shadow-md);
+  color: var(--mgr-color-text-primary);
+  font-family: var(--mgr-font-family-sans);
+  font-size: var(--mgr-font-size-xs);
+}
+
+.demo-bar__head {
+  margin: 0 0 var(--mgr-space-6);
+  color: var(--mgr-color-text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-bar__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mgr-space-12);
+}
+
+.demo-bar__field {
+  display: flex;
+  align-items: center;
+  gap: var(--mgr-space-6);
+  color: var(--mgr-color-text-secondary);
+}
+
+.demo-bar__field--check {
+  gap: var(--mgr-space-8);
+}
+
+.demo-bar__control {
+  padding: var(--mgr-space-4) var(--mgr-space-8);
+  border: var(--mgr-size-border) solid var(--mgr-color-border-control);
+  border-radius: var(--mgr-radius-sm);
+  background: var(--mgr-color-surface-base);
+  color: var(--mgr-color-text-primary);
+  font: inherit;
+}
+
+.demo-bar__control:focus-visible,
+.demo-bar__button:focus-visible {
+  outline: var(--mgr-size-focus-ring) solid var(--mgr-color-border-focus);
+  outline-offset: var(--mgr-size-focus-offset);
+}
+
+.demo-bar__button {
+  padding: var(--mgr-space-4) var(--mgr-space-12);
+  border: var(--mgr-size-border) solid var(--mgr-color-border-control);
+  border-radius: var(--mgr-radius-sm);
+  background: var(--mgr-color-surface-base);
+  color: var(--mgr-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .demo-body {
+    padding-bottom: 190px;
+  }
+}

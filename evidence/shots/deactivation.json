@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1440,
+    "screen": "overview",
+    "nav": [
+      {
+        "label": "Overview",
+        "href": "#/",
+        "current": "page"
+      },
+      {
+        "label": "Wiki",
+        "href": "#/wiki",
+        "current": null
+      }
+    ],
+    "mentionsInvoices": true,
+    "modulesCardCount": 1
+  },
+  {
+    "width": 1440,
+    "screen": "forced /invoices",
+    "heading": "This page does not exist",
+    "nav": [
+      {
+        "label": "Overview",
+        "href": "#/",
+        "current": null
+      },
+      {
+        "label": "Wiki",
+        "href": "#/wiki",
+        "current": null
+      }
+    ],
+    "text": "Skip to content |  | Manager | BACKOFFICE |  | Ada Ixaya | admin@example.test | "
+  },
+  {
+    "width": 375,
+    "screen": "overview",
+    "nav": [
+      {
+        "label": "Overview",
+        "href": "#/",
+        "current": "page"
+      },
+      {
+        "label": "Wiki",
+        "href": "#/wiki",
+        "current": null
+      }
+    ],
+    "mentionsInvoices": true,
+    "modulesCardCount": 1
+  },
+  {
+    "width": 375,
+    "screen": "forced /invoices",
+    "heading": "This page does not exist",
+    "nav": [
+      {
+        "label": "Overview",
+        "href": "#/",
+        "current": null
+      },
+      {
+        "label": "Wiki",
+        "href": "#/wiki",
+        "current": null
+      }
+    ],
+    "text": "Skip to content |  | Manager | BACKOFFICE |  | Ada Ixaya | admin@example.test | "
+  }
+]

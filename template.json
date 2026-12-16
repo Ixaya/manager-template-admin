@@ -1,0 +1,34 @@
+{
+  "template_contract": 1,
+  "surface": "admin",
+  "entry": "shell/AdminShell.vue",
+  "slots": [
+    "admin.shell.header",
+    "admin.nav.primary",
+    "admin.nav.secondary",
+    "admin.content.top",
+    "admin.content.bottom",
+    "admin.user.menu",
+    "admin.login.aside"
+  ],
+  "ui": [
+    "MgrBadge",
+    "MgrButton",
+    "MgrCard",
+    "MgrLoginForm",
+    "MgrModuleSlot",
+    "MgrState"
+  ],
+  "data": [
+    "site.name",
+    "page.title",
+    "user.name",
+    "user.email",
+    "registry.modules",
+    "registry.slots"
+  ],
+  "styles": ["shell/admin.css"],
+  "theme": {
+    "tokens": ["theme/tokens.css"]
+  }
+}

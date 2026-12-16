@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The backoffice is a signed-in surface: never indexed, never handed to a
+     shared cache. The host repeats this in its header rule, because a meta tag
+     is only the first of the two. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Manager</title>
+<meta name="description" content="The backoffice of a Manager project: the sections the active modules declare, mounted by a template that knows none of them.">
+<meta name="color-scheme" content="light">
+</head>
+<body>
+<!-- Empty on purpose: every screen is built after the session is confirmed, so
+     the file a cache could hand to anybody carries no data of anybody. -->
+<div id="app"></div>
+<noscript>
+  <p style="font: 16px/1.5 system-ui; margin: 24px">The backoffice needs JavaScript: it checks your session and asks the API which sections your account may open.</p>
+</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+[
+  {
+    "capture": "signin-1440.png",
+    "screen": "Sign-in screen",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 900
+  },
+  {
+    "capture": "signin-375.png",
+    "screen": "Sign-in screen",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 900
+  },
+  {
+    "capture": "overview-1440.png",
+    "screen": "Overview, two modules active",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "overview-375.png",
+    "screen": "Overview, two modules active",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1137
+  },
+  {
+    "capture": "wiki-1440.png",
+    "screen": "Module screen mounted from the registry",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "wiki-375.png",
+    "screen": "Module screen mounted from the registry",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "forbidden-1440.png",
+    "screen": "Forced route without the permission: the server answers 403",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "forbidden-375.png",
+    "screen": "Forced route without the permission: the server answers 403",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "refused-bundle-1440.png",
+    "screen": "Bundle whose integrity is not the declared one",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "refused-bundle-375.png",
+    "screen": "Bundle whose integrity is not the declared one",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "state-loading-1440.png",
+    "screen": "Registry: loading",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "state-loading-375.png",
+    "screen": "Registry: loading",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "state-empty-1440.png",
+    "screen": "Registry: empty",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "state-empty-375.png",
+    "screen": "Registry: empty",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "state-error-1440.png",
+    "screen": "Registry: server error (suppressed 5xx)",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "state-error-375.png",
+    "screen": "Registry: server error (suppressed 5xx)",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "state-forbidden-1440.png",
+    "screen": "Registry: no permission",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "state-forbidden-375.png",
+    "screen": "Registry: no permission",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "module-empty-1440.png",
+    "screen": "Module screen: empty",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "module-empty-375.png",
+    "screen": "Module screen: empty",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "module-loading-1440.png",
+    "screen": "Module screen: loading",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "module-loading-375.png",
+    "screen": "Module screen: loading",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "module-error-1440.png",
+    "screen": "Module screen: error",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "module-error-375.png",
+    "screen": "Module screen: error",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "module-forbidden-1440.png",
+    "screen": "Module screen: no permission",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 1008
+  },
+  {
+    "capture": "module-forbidden-375.png",
+    "screen": "Module screen: no permission",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 1090
+  },
+  {
+    "capture": "docs-1440.png",
+    "screen": "Documentation page",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 6086
+  },
+  {
+    "capture": "docs-375.png",
+    "screen": "Documentation page",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 8854
+  },
+  {
+    "capture": "modules-1440.png",
+    "screen": "Catalogue row",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "scrollHeight": 5236
+  },
+  {
+    "capture": "modules-375.png",
+    "screen": "Catalogue row",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "scrollHeight": 7462
+  }
+]
