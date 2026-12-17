@@ -13,6 +13,9 @@
   "engines": {
     "node": ">=20.19"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "shell",
     "theme",
