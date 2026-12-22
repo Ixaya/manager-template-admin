@@ -49,7 +49,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          # 24, not 22: `node --test tests/` on 22 treats the directory as a
+          # module to resolve and fails; 24 runs the suite the same way a
+          # workstation does.
+          node-version: '24'
 
       - name: Stub the slot-contract package
         working-directory: build
