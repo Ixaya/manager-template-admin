@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A signed-in surface served from the demo origin: never indexed. The host
+     repeats it in its header rule, because a meta tag is only the first of the
+     two. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Manager demo — sign in</title>
+<meta name="description" content="The Manager backoffice, mounted over the API of the living demo: the modules this origin has installed, the permission seam refusing a member, and the devices the seed has open.">
+<meta name="color-scheme" content="light">
+</head>
+<body>
+<!-- Empty on purpose: every screen is built after the API confirms who is
+     asking, so a cached copy of this file carries no data of anybody. -->
+<div id="app"></div>
+<noscript>
+  <p style="font: 16px/1.5 system-ui; margin: 24px">The demo panel needs JavaScript: it signs you in against the API and asks it which modules this origin has installed.</p>
+</noscript>
+<script type="module" src="/main.ts"></script>
+</body>
+</html>

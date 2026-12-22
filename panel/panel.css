@@ -1,0 +1,56 @@
+/**
+ * The little this panel adds to the template's own stylesheet.
+ *
+ * Colour, spacing and type come from `@ixaya/manager-design-tokens`; nothing
+ * here invents a value, and everything else the panel draws uses the classes the
+ * template already ships (`shell/admin.css`: `.admin-page`, `.admin-grid`,
+ * `.admin-card`, `.admin-code`, `.admin-note`).
+ */
+
+.panel-signin {
+  max-width: var(--mgr-size-container);
+  margin: 0 auto;
+  padding: var(--mgr-space-24) var(--mgr-space-16) 0;
+}
+
+.panel-signin__banner {
+  border: var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius: var(--mgr-radius-md);
+  background: var(--mgr-color-surface-sunken);
+  color: var(--mgr-color-text-secondary);
+  padding: var(--mgr-space-16);
+  font-size: var(--mgr-font-size-sm);
+  line-height: var(--mgr-line-height-snug);
+  max-width: var(--mgr-size-measure);
+}
+
+.panel-signin__banner p {
+  margin: 0 0 var(--mgr-space-8);
+  color: var(--mgr-color-text-primary);
+}
+
+.panel-signin__banner ul {
+  margin: 0;
+  padding-left: var(--mgr-space-16);
+  display: grid;
+  gap: var(--mgr-space-6);
+}
+
+.panel-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mgr-space-8);
+  list-style: none;
+  margin: 0 0 var(--mgr-space-16);
+  padding: 0;
+}
+
+.panel-probe__retry {
+  margin-top: var(--mgr-space-12);
+}
+
+@media (max-width: 767px) {
+  .panel-signin {
+    padding: var(--mgr-space-16) var(--mgr-space-12) 0;
+  }
+}
