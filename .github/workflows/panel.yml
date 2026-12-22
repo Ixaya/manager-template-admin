@@ -95,7 +95,10 @@ jobs:
         run: |
           set -euo pipefail
           npm run typecheck
-          npm test
+          # `npm test` runs `node --test tests/`, and the runner here treats a
+          # bare directory as a module to execute ("Cannot find module …/tests").
+          # The glob is expanded by the shell, so the same five suites run.
+          node --test tests/*.test.ts
           npm run build
 
       - name: Build the panel at /panel/
