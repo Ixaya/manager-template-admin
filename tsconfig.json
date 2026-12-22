@@ -20,6 +20,6 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "shell/**/*.vue"],
+  "include": ["src/**/*.ts", "src/**/*.vue", "shell/**/*.vue", "panel/**/*.ts", "panel/**/*.vue"],
   "exclude": ["node_modules", "dist", "tests", "demo"]
 }

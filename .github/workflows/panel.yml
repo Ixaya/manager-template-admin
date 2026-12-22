@@ -1,0 +1,157 @@
+name: panel
+
+# Builds the admin panel of this template from source and publishes the exact
+# tree a host deploys under `/panel/`: `dist-panel/` (the panel) and `dist/` (the
+# product's own build, as proof the source still compiles unchanged).
+#
+# The packages this template links with `file:../` are not on npm (0 releases, 0
+# tags, registry 404), so the build checks them out as siblings and compiles them
+# first — which is exactly what `npm install` does on a workstation.
+#
+# No `npm publish` here: there is no npm account with the `@ixaya` scope, and
+# that is another task.
+
+on:
+  push:
+    branches:
+      - main
+      - 'panel/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build the panel at /panel/
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout the template
+        uses: actions/checkout@v4
+        with:
+          path: build/manager-template-admin
+
+      - name: Checkout the two sibling packages the template links with the file protocol
+        working-directory: build
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 https://github.com/Ixaya/manager-design-tokens.git
+          git clone --quiet --depth 1 https://github.com/Ixaya/manager-ui-vue.git
+          {
+            echo "template: $(git -C manager-template-admin rev-parse HEAD)"
+            echo "design-tokens: $(git -C manager-design-tokens rev-parse HEAD)"
+            echo "ui-vue: $(git -C manager-ui-vue rev-parse HEAD)"
+          } > siblings.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Stub the slot-contract package
+        working-directory: build
+        run: |
+          # `@ixaya/manager-template-contract` is a devDependency linked with
+          # `file:../manager-template-contract`, and there is no such repository
+          # on GitHub and no such package on npm. It only provides the
+          # `validate-template` binary (`npm run validate`), which this workflow
+          # does not run: typecheck, the unit tests and the build are the gates
+          # here. The stub keeps `npm ci` honest about the lockfile it was given.
+          mkdir -p manager-template-contract/bin
+          cat > manager-template-contract/package.json <<'JSON'
+          {
+            "name": "@ixaya/manager-template-contract",
+            "version": "0.1.0",
+            "license": "MIT",
+            "private": true,
+            "bin": { "validate-template": "bin/validate-template.mjs" },
+            "engines": { "node": ">=20" }
+          }
+          JSON
+          cat > manager-template-contract/bin/validate-template.mjs <<'JS'
+          console.log('validate-template: the contract package is not published; the slot-contract gate does not run here.');
+          process.exit(0);
+          JS
+
+      - name: Install and build the tokens and the components
+        working-directory: build
+        run: |
+          set -euo pipefail
+          ( cd manager-design-tokens && npm install --legacy-peer-deps && npm run build )
+          ( cd manager-ui-vue && npm install --legacy-peer-deps \
+              && mkdir -p node_modules/@ixaya \
+              && ln -sfn ../../../manager-design-tokens node_modules/@ixaya/manager-design-tokens \
+              && npm run build )
+          ( cd manager-template-admin && npm ci --legacy-peer-deps )
+
+      - name: Verify the source — typecheck, unit tests, product build
+        working-directory: build/manager-template-admin
+        run: |
+          set -euo pipefail
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Build the panel at /panel/
+        working-directory: build/manager-template-admin
+        run: |
+          set -euo pipefail
+          PANEL_BASE=/panel/ npm run build:panel
+          test -f dist-panel/index.html
+
+      - name: Package and record provenance
+        working-directory: build/manager-template-admin
+        run: |
+          set -euo pipefail
+          short="${GITHUB_SHA:0:12}"
+          tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner \
+              -czf "${GITHUB_WORKSPACE}/panel-${short}.tar.gz" -C dist-panel .
+          tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner \
+              -czf "${GITHUB_WORKSPACE}/template-admin-dist-${short}.tar.gz" -C dist .
+          cd "${GITHUB_WORKSPACE}"
+          sha256sum panel-*.tar.gz template-admin-dist-*.tar.gz > SHA256SUMS
+          {
+            echo "template: https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+            cat build/siblings.txt
+            echo "mount point: /panel/ (PANEL_BASE=/panel/)"
+            echo "node: $(node --version) npm: $(npm --version)"
+            echo
+            echo "panel-${short}.tar.gz              -> extract into src/public/panel/ of the origin"
+            echo "template-admin-dist-${short}.tar.gz -> the product build (dist/), not deployed by this demo"
+            echo
+            cat SHA256SUMS
+          } > BUILD-INFO.txt
+          cat BUILD-INFO.txt
+
+      - name: Upload the artifacts of this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-dist-${{ github.sha }}
+          path: |
+            panel-*.tar.gz
+            template-admin-dist-*.tar.gz
+            SHA256SUMS
+            BUILD-INFO.txt
+          if-no-files-found: error
+
+      - name: Publish a release with the tarballs
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref_name, 'panel/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="panel-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $tag already exists"
+          else
+            gh release create "$tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Admin panel build ${tag}" \
+              --notes-file BUILD-INFO.txt \
+              panel-*.tar.gz template-admin-dist-*.tar.gz SHA256SUMS BUILD-INFO.txt
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,assets \
+            --jq '{tag: .tagName, assets: [.assets[] | {name, size, url: .url}]}'
